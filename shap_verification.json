@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "models": [
+    "Ridge",
+    "Random Forest",
+    "SVR (RBF)"
+  ],
+  "shap_version": "0.54.1",
+  "application": "RegressionAnalyzerPro.py",
+  "application_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+  "application_version": "2026.12.24-all-audit-recommendations",
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+  "python": "3.12.12"
+}

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Regression Analyzer Pro — Comprehensive User Manual</title>
+<style>
+body { margin:0; padding:0; color:#333; font-family:Georgia, "Times New Roman", serif; font-size:10.1pt; line-height:1.34; text-align:justify; text-align-last:left; string-set:doctitle ""; }
+@page { size:A4; margin:2.1cm 2cm 2.2cm 2cm; @top-center { content:string(doctitle); font-size:9pt; color:#555; } @bottom-center { content:counter(page); font-size:9pt; } }
+@page :first { margin:0; @top-center { content:none; } @bottom-center { content:none; } }
+.cover { width:210mm; height:297mm; margin:0; position:relative; overflow:hidden; page-break-after:always; background:white; }
+.cover-content { position:absolute; top:45%; left:50%; transform:translate(-50%,-50%); text-align:center; width:80%; }
+.cover h1 { font-size:28pt; margin:0 0 .5cm; color:#222; }
+.cover .subtitle { font-size:15pt; color:#555; margin-bottom:2.4cm; }
+.cover .meta { font-size:11pt; line-height:1.8; }
+h1 { font-size:19pt; margin:1.2em 0 .5em; string-set:doctitle content(); page-break-after:avoid; color:#222; }
+h2 { font-size:14pt; margin:1.1em 0 .4em; page-break-after:avoid; color:#222; }
+h3 { font-size:11.5pt; page-break-after:avoid; }
+p { orphans:2; widows:2; }
+ul,ol { padding-left:1.5em; }
+li { margin:.15em 0; }
+.toc-page { page-break-after:always; }
+.toc { list-style:none; padding:0; }
+.toc li { margin:.35em 0; border-bottom:1px dotted #aaa; }
+.toc a { color:#222; text-decoration:none; display:block; }
+.toc a::after { content:target-counter(attr(href url),page); float:right; }
+.toc a.final-reference::after { content:"21"; }
+table { width:100%; max-width:100%; border-collapse:collapse; margin:.6em 0 1em; font-size:9.3pt; }
+thead { display:table-header-group; }
+th { border-top:1.5pt solid #333; border-bottom:1pt solid #333; text-align:left; padding:5px; }
+td { padding:5px; vertical-align:top; }
+tbody tr:last-child td { border-bottom:1.5pt solid #333; }
+tr { page-break-inside:avoid; }
+code { font-family:"DejaVu Sans Mono",monospace; font-size:9pt; word-break:break-word; }
+pre { max-width:100%; box-sizing:border-box; white-space:pre-wrap; word-wrap:break-word; overflow-x:auto; background:#f5f5f5; border:1px solid #ccc; padding:8px; font-size:8.7pt; }
+.note { border-left:3px solid #444; padding:.4em .8em; margin:.8em 0; background:#f7f7f7; page-break-inside:avoid; }
+.formula { font-family:"DejaVu Sans Mono",monospace; text-align:center; margin:.7em 0; font-size:9.5pt; }
+.small { font-size:9pt; color:#555; }
+.hash { font-size:7.5pt; word-break:break-all; }
+#references p { font-size:9pt; line-height:1.22; margin:.45em 0; }
+</style>
+</head>
+<body>
+<section class="cover">
+ <div class="cover-content">
+  <h1>Regression Analyzer Pro</h1>
+  <div class="subtitle">Comprehensive User Manual<br>Scientific workflow, validation, deployment and interpretation</div>
+  <div class="meta">
+   <p><b>Release:</b> 2026.12.24-all-audit-recommendations<br>
+   <b>Model payload:</b> RAP_MODEL_7<br>
+   <b>Canonical distribution:</b> Standalone Python application</p>
+   <p>Developed by Dr. Abdelhalim Khaled<br>Plant Ecophysiology, University of Concepción</p>
+   <p class="hash">Source SHA-256: 88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4</p>
+  </div>
+ </div>
+</section>
+<section class="toc-page">
+<h1>Contents</h1>
+<ul class="toc">
+<li><a href="#scope">1. Purpose, scope and verification status</a></li>
+<li><a href="#install">2. Installation and package contents</a></li>
+<li><a href="#data">3. Data loading, alignment and cleaning</a></li>
+<li><a href="#groups">4. Grouped and blocked validation</a></li>
+<li><a href="#preprocessing">5. Preprocessing and target scaling</a></li>
+<li><a href="#selection">6. Feature selection</a></li>
+<li><a href="#validation">7. Validation design and repeated runs</a></li>
+<li><a href="#models">8. Models and hyperparameter tuning</a></li>
+<li><a href="#metrics">9. Metrics and statistical interpretation</a></li>
+<li><a href="#diagnostics">10. Equations, importance and diagnostics</a></li>
+<li><a href="#scramble">11. Y-scrambling</a></li>
+<li><a href="#deployment">12. Saving models and predicting new samples</a></li>
+<li><a href="#reports">13. Excel, Methods and reproducibility reports</a></li>
+<li><a href="#external-tool">14. External fixed-prediction analysis tool</a></li>
+<li><a href="#workflow">15. Recommended agronomic workflow</a></li>
+<li><a href="#testing">16. Testing, troubleshooting and publication checklist</a></li>
+<li><a class="final-reference" href="#references">17. Statistical references</a></li>
+</ul>
+</section>
+<section id="scope">
+<h1>1. Purpose, scope and verification status</h1>
+<p>Regression Analyzer Pro is a desktop application for regression between a tabular predictor matrix <i>X</i> and one continuous response <i>y</i>. It supports agronomic, physiological, chemical, morphological and general laboratory measurements. It provides 14 model entries, nested cross-validation, optional group-disjoint validation, separate external validation, permutation testing, diagnostics, Excel reporting and saved-model deployment.</p>
+<p>The manual describes the exact standalone source identified on the cover. It does not claim predictive performance for any particular experiment. Scientific usefulness depends on the experimental unit, independent sampling, measurement quality, an appropriate validation design and confirmation on untouched data.</p>
+<h2>1.1 Verification performed on this release</h2>
+<ul>
+<li>All 29 packaged non-SHAP suites passed under Linux with a virtual display, both with the current test environment and with every declared minimum dependency version. The runner requires a nonempty suite collection; internal checks assert failure, so exit status zero alone is not treated as proof.</li>
+<li>A reproducible Full-mode suite completed all 14 models with finite external predictions and Q² values. Reconstructed closed pipelines reproduced stored validation predictions within 10<sup>−9</sup>; raw-unit equations and corrected standardized importance were also checked.</li>
+<li>Independent numerical tests cover response- and predictor-unit invariance, standardized fitted-design rank, grouped and post-selection OLS behavior, actual versus requested folds, undefined-result ranking, cluster bootstrap, group-mean paired comparisons, all permutation designs, grouped-design preflight, group hashing and diagnostic failure propagation.</li>
+<li>The added adversarial suites independently reproduce previous fold-reporting, rank, diagnostic and selector defects, plus unit-invariance, tree-design, model-specific-membership, constant-plot, complete-equation and provenance-deduplication checks. They also verify best-first and complete terminal interval coverage, finite-only candidate isolation, unequal-group kNN feasibility, grouped F-limit suppression in the actual residual-plot GUI path, per-repeat adjusted-R² provenance, prediction skip accounting and duplicate-column rejection, Excel long-cell protection, undefined single-repeat SD, shared equation/SHAP helpers and lossless deduplicated-provenance reconstruction.</li>
+<li>The comprehensive-remediation suite checks Holm/Bonferroni/Benjamini–Hochberg values against known references, exercises the actual Excel pairwise exporter, verifies planned/valid/excluded and Undefined accounting, demonstrates that the extra Stepwise BIC penalty changes a borderline entry decision, requires a full 64-character dataset SHA-256 and checks source cleanup.</li>
+<li>The final audit-priority suite forces invalid three-model repeat pairing and requires every planned pair to be exported with Undefined significance, checks valid paired-repeat preflight, proves separation of calibration-only and exploratory holdout rankings, exercises actual small-cluster warnings, verifies Stepwise gates at n=11/12/49/50 and backward BIC/CV refresh, checks screening-p-value disclosure and dead-code removal, and requires the three-OS CI configuration. Production source and tools pass pyflakes 3.4.0.</li>
+<li>The statistical-diagnostics suite checks GT pass/fail rules, valid and invalid mathematical domains, Undefined values, positive-infinite RPD, actual candidate-grid membership and equation integrity. It runs a real Ridge analysis, exercises the real worker-completion GUI handler, verifies the equation-widget contents and requires matching shared rows in Excel. The rendered equation tab was also visually inspected for readable values, ranges, symbols and scrolling.</li>
+<li>The grouped end-to-end suite exercised separate calibration/external files, the 19-sheet workbook, group-membership export, normalized split/fold/tuning tables, clustered intervals, grouped pairwise tests and the actual within-group and whole-group scrambling workers.</li>
+<li>The attached <b>DATA.xlsx</b> workflow completed all 14 models on a genotype-disjoint split, independently checked held-out metrics, reconstructed every closed deployment pipeline and checked every linear raw-unit equation against stored held-out predictions.</li>
+<li>The publication-quality adversarial suite verifies negative/zero-skill failure despite a GT pass, sourced screening versus application tolerances, finite-but-wrong equation failure, byte-complete Excel overflow recovery, prespecified representatives, calibration-only freezing, overlap/duplicate detection, actual per-inner-fold selector calls and zero-RMSE parity across production tools.</li>
+<li>The all-12 recommendation suite verifies representative point/interval identity with both adversarial and real three-repeat results, unambiguous external-best-R² schema/GT provenance, actual plot-helper wording, stored-seed displays, corrected inner-fold metadata, 24 Stepwise column-permutation cases, decomposed execution/evaluation/selection/reporting stages, three-OS CI and fixed-prediction external-validation workflow readiness. The run core was reduced from 835 lines/complexity F(115) to 177 lines/C(18); fit_model_pipeline is B(16), and the statistical-check orchestrator is A(1).</li>
+<li>The final semantic-remediation suite exports an actual four-repeat workbook and checks every prediction value, source-row ID, representative index/seed/split hash and provenance cell. It forces the maximum-external-R² repeat to differ from the maximum-Q² repeat, verifies representative-versus-averaged Methods wording, exercises a constant external target with no finite external R², and requires an explicit undefined external-best state rather than repeat zero. Legacy <code>full_nested</code> UI snapshots remain readable although that misleading result alias is removed. Deployment and Stepwise orchestration are decomposed.</li>
+<li>The all-10 final-audit suite adds adversarial coverage for backward removal from a two-predictor Stepwise state, intercept-only constant-response fitting, zero-column fixed-specification scrambling, two-group external GUI acceptance versus two-group calibration rejection, selected-versus-actual PLSR components and per-fold caps, partial/all-failed model export accounting, prediction-domain and legacy statuses, the 199-permutation default and p-value-resolution warnings, application/CLI metric/bootstrap parity, exact sample-ID alignment and RAP_MODEL_7 compatibility. Static analysis passes and radon reports no D-, E- or F-grade functions.</li>
+<li>The comprehensive expert-audit remediation adds 12 adversarial groups: nonzero-mean PCR equation parity; all-14-model and empty importance workbooks; legal, bounded and collision-safe Excel titles; multipass Stepwise convergence and column-order invariance; real third-repeat failure accounting; two-repeat grouped tree tuning with nested preprocessing; outer-fit feature/hyperparameter stability exports; final GPR and MLP optimization metadata; fixed versus full Y-scramble scope; blank-group rejection; application-build warnings and trusted saved-model compatibility; and dynamic attached-data labels. The consolidated current/minimum-dependency runs and real SHAP checks all pass.</li>
+<li>The real-SHAP integration test passed with SHAP 0.54.1 for Ridge (LinearExplainer), Random Forest (TreeExplainer) and SVR (KernelExplainer). This is a PASS, not a fallback-only check.</li>
+</ul>
+<div class="note"><b>Verification boundary:</b> Native Windows/macOS runs and independent biological or field validation were not performed. A three-OS GitHub Actions workflow is supplied but is not represented as already executed on those platforms. The supplied DATA.xlsx analysis is a same-file, genotype-disjoint holdout with only two held-out genotypes. Its displayed GPR is selected by calibration-only nested Q², not by the exploratory holdout ranking, but same-file performance is not independent confirmation. Passing software tests establishes implementation behavior, not biological predictive validity. GPR optimizer-bound warnings occurred in the Full-mode synthetic run and are retained in model metadata as designed.</div>
+</section>
+<section id="install">
+<h1>2. Installation and package contents</h1>
+<p>Use Python 3 with Tkinter. Install the required packages from the supplied requirements file:</p>
+<pre>python -m pip install -r requirements.txt
+python RegressionAnalyzerPro.py</pre>
+<p>SHAP is optional. Install it separately only if real SHAP explanations are required. Without SHAP, model fitting, validation, reporting and labelled importance exports remain available.</p>
+<p>The requirements file includes tested lower bounds and major-version upper bounds. Verification used Python 3.12.12, NumPy 2.2.5, pandas 2.3.2, scikit-learn 1.7.2, SciPy 1.16.2, Matplotlib 3.10.3, openpyxl 3.1.5, Pillow 13.0.0, joblib 1.5.2 and threadpoolctl 3.6.0. Saved-model loading warns when the running scikit-learn version differs from the training environment.</p>
+<table><thead><tr><th>Package item</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>RegressionAnalyzerPro.py</td><td>Canonical standalone application.</td></tr>
+<tr><td>README.txt</td><td>Release notes, verification summary and reproduction instructions.</td></tr>
+<tr><td>requirements.txt</td><td>Required Python dependencies.</td></tr>
+<tr><td>requirements-dev.txt</td><td>Development-only pinned pyflakes and radon static-analysis dependencies.</td></tr>
+<tr><td>.github/workflows/verify.yml</td><td>Ubuntu, Windows and macOS non-SHAP CI, the complete declared-minimum-dependency suite and Linux real-SHAP integration.</td></tr>
+<tr><td>RegressionAnalyzerPro_User_Manual_Final.pdf</td><td>This manual.</td></tr>
+<tr><td>tools/external_validation_analysis.py</td><td>Independent fixed-prediction metrics and bootstrap intervals.</td></tr>
+<tr><td>tools/run_attached_data_validation.py</td><td>Reproducible genotype-disjoint analysis of the supplied DATA.xlsx.</td></tr>
+<tr><td>attached_data_validation/</td><td>Original input copy, row/group membership, calibration and held-out CSVs, all-model predictions, workbook, lossless provenance, fixed-prediction analysis, run summary and held-out figure.</td></tr>
+<tr><td>tests/</td><td>Enforced application, GUI, numerical, schema and tool tests.</td></tr>
+<tr><td>VERIFICATION_REPORT.json</td><td>Exact-source test results and environment limits.</td></tr>
+<tr><td>minimum_dependency_verification.json</td><td>Complete suite results at the declared minimum dependency versions.</td></tr>
+<tr><td>full_mode_verification.json</td><td>Independent 14-model Full-mode deployment check.</td></tr>
+<tr><td>shap_verification.json</td><td>Real linear, tree and kernel SHAP integration result.</td></tr>
+</tbody></table>
+</section>
+<section id="data">
+<h1>3. Data loading, alignment and cleaning</h1>
+<h2>3.1 Calibration and external files</h2>
+<p>Open <b>Load Data &amp; Setup</b>. Calibration X and y are mandatory. In separate-external mode, external X and y are also mandatory. CSV and Excel workbooks are supported. Select one target and one or more predictors. Column names must be unique.</p>
+<p>X and y may be paired by row position with explicit confirmation, or aligned inside the application by sample ID. ID-based alignment requires a selected ID column in each file, unique nonmissing IDs and exactly the same ID set; y is reordered to X without intersection, truncation or silent loss. The ID columns are excluded from predictors, and the y ID cannot also be the target. Positional pairing remains available, but the application cannot detect differently sorted files under that policy.</p>
+<h2>3.2 Numeric cleaning</h2>
+<ul>
+<li>Decimal commas in text cells are converted to decimal points.</li>
+<li>Nonnumeric cells, missing values and positive/negative infinity become missing.</li>
+<li>Incomplete paired rows are removed together; the report lists original zero-based row positions.</li>
+<li>Original retained source-row positions are stored and exported as sample IDs.</li>
+<li>A warning identifies removal of more than 10% of rows. Consider missingness bias before modeling.</li>
+</ul>
+<h2>3.3 External predictor safeguards</h2>
+<p>Every calibration predictor must be present in the external file. Missing external predictors cause an explicit error; calibration features are never silently reduced to a column intersection. Extra external columns are allowed. External X and y must contain finite numeric pairs after alignment.</p>
+</section>
+<section id="groups">
+<h1>4. Grouped and blocked validation</h1>
+<p>An optional group/block column can be selected in the calibration or external column dialog. It is excluded from the predictor matrix. Missing group labels remove the corresponding rows. Calibration requires at least three groups; external data require at least two groups for the supported whole-cluster fixed-prediction bootstrap. These role-specific requirements are enforced both by the GUI and during external-array preparation.</p>
+<p>Use groups when observations share an experimental unit or dependence structure, such as multiple measurements within a plot, plant, genotype, site or season. The appropriate grouping variable is a domain decision. Original calibration and external labels are retained alongside internal integer codes; group labels and grouping-column names contribute to dataset hashes.</p>
+<ul>
+<li>Train/test splitting uses <b>GroupShuffleSplit</b>; no group appears on both sides.</li>
+<li>Outer Q² uses shuffled <b>GroupKFold</b>.</li>
+<li>Inner hyperparameter CV, interval selection and Stepwise quick CV also respect group labels.</li>
+<li>Fast-mode tree tuning with at least 10 training rows uses a group-disjoint holdout when groups are active and an ordinary row holdout otherwise. Full mode uses two-repeat group-disjoint or row CV. Below 10 rows, tuning is disabled and documented defaults are used; no resubstitution is performed.</li>
+<li>Grouped Kennard–Stone is not implemented. Choose Random Split when a group column is active.</li>
+</ul>
+<p>Before model fitting, every requested repeat split is prepared and checked. Training must contain at least four rows for Q², and every outer-training fold must retain at least two groups. Impossible designs stop with an actionable error instead of failing later inside a fold.</p>
+<p>Run metadata contains calibration/external alignment reports, group-level label mappings, the external grouping column and group count. Prediction exports include original zero-based source-row positions and original group labels. Nonmissing labels are trimmed; blank or whitespace-only labels are rejected with their zero-based source positions, while genuinely missing groups retain the disclosed complete-case removal policy.</p>
+<p>Every representative split is screened for shared calibration/validation group labels, exact feature-row and X+y matches, and duplicate X+y rows. Shared groups or exact paired-row matches produce a validation-design failure; other overlap/duplicates produce a warning. No detected overlap is not proof of experimental independence.</p>
+<div class="note">Grouped validation prevents direct group overlap. It does not automatically model spatial correlation, random effects or all dependence between nearby groups. A fully independent site or season remains preferable for final confirmation.</div>
+</section>
+<section id="preprocessing">
+<h1>5. Preprocessing and target scaling</h1>
+<h2>5.1 X scaling</h2>
+<p>New analyses use Raw X followed by StandardScaler. Each model, outer fold and inner tuning fold fits scaling references on its training observations only. Evaluation and deployment data are transformed with those stored references.</p>
+<p>Mean Centering is no longer offered as a separate new-analysis choice because mean subtraction is already performed by StandardScaler and therefore produces the same model inputs. Legacy Mean-Centering saved models remain supported by the prediction loader.</p>
+<h2>5.2 Target scaling</h2>
+<p>Ridge, Lasso, ElasticNet, SVR, MLP and GPR use TargetScaledRegressor. For each fit, target mean and population SD are computed on the supplied training y. Predictions and linear coefficients are returned in original y units. SVR epsilon 0.05 is expressed in scaled-y units.</p>
+<p>Trees, kNN, PLSR and PCR are not wrapped by this target scaler. PLSR performs its own internal scaling. Target scaling makes the regularization and optimization behavior of supported models less dependent on the measurement units of y.</p>
+</section>
+<section id="selection">
+<h1>6. Feature selection</h1>
+<p>Selection is fitted on training data only and repeated inside every outer Q² fold. The same requested policy is used for deployment and validation.</p>
+<table><thead><tr><th>Method</th><th>Implemented behavior</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>None</td><td>Retain all predictors.</td><td>Preferred baseline for compact trait sets.</td></tr>
+<tr><td>VIP (PLS)</td><td>PLS VIP threshold 1.0 with Fast/Full component and feature caps.</td><td>PLS contribution, not causal importance.</td></tr>
+<tr><td>Correlation</td><td>Pearson |r| threshold 0.3 with feature cap.</td><td>Misses nonlinear and interaction-only associations.</td></tr>
+<tr><td>Interval</td><td>Sequential forward block PLS. The first round selects the highest finite single-candidate CV score, even if negative; later blocks require a finite positive gain above 10<sup>−4</sup>. A terminal full-width interval is always included when needed, so every predictor is eligible.</td><td>Use only when predictor order and blocks are scientifically meaningful.</td></tr>
+</tbody></table>
+<p>Selector provenance distinguishes <i>not requested</i>, <i>not applicable</i>, <i>evaluated — all retained</i>, and <i>applied — reduced</i>. If every feature is retained, the export does not claim dimensionality reduction. VIP and correlation selectors record threshold-pass counts, score ranges, cap use and fallback use. When no predictor meets the requested threshold, the reason explicitly states that a deterministic top-VIP or top-|r| fallback was used; it no longer reads as though the threshold itself selected those predictors. Interval candidate/failure diagnostics are retained. Classical OLS inference remains descriptive-only whenever feature selection was requested.</p>
+<p>Feature selection, optional Stepwise selection, mean handling and StandardScaler are refitted inside every inner-tuning training fold as well as every outer-training fold. Inner validation therefore never determines the feature set used to transform its own validation fold. The exported Q² evaluates the entire implemented selection-plus-tuning procedure, and inner tuning scores are no longer optimistically influenced by a selector fitted on the whole outer-training set.</p>
+</section>
+<section id="validation">
+<h1>7. Validation design and repeated runs</h1>
+<h2>7.1 Train/test modes</h2>
+<ul>
+<li><b>Kennard–Stone:</b> deterministic Euclidean distance design on standardized X, using X only. StandardScaler provides unit-invariant relative weighting and constant columns contribute zero.</li>
+<li><b>Random Split:</b> seeded random splitting with optional repeats.</li>
+<li><b>GroupShuffleSplit:</b> seeded group-disjoint random splitting when groups are supplied.</li>
+<li><b>Separate external:</b> deployment fitting uses calibration data only; no external feature reduction or fitting is allowed.</li>
+</ul>
+<h2>7.2 Nested Q²</h2>
+<p>Fast requests three outer folds and coarse inner grids. Full requests five outer folds and larger non-tree grids. Available samples or groups can cap the actual fold count. Every repeat stores requested and actual outer folds, fold sizes and local memberships, plus requested/actual inner-grid folds. Q² text, Methods and Run_Manifest report those actual counts instead of automatically calling a run “5-fold.” Fast tree models use a training-only row/group-disjoint holdout when training n≥10. Full tree models instead use <b>two-repeat inner CV</b>, score every candidate by mean pooled out-of-fold R² across repeats, and refit feature selection, Stepwise, mean handling and scaling inside every tuning-training fold. Below 10 rows, tuning is disabled and fixed defaults are used without resubstitution. Tree provenance records the design, candidate/repeat scores, fail/valid counts, selected parameters and split-membership hashes. The <b>Extended tree grid</b> option is available in Full speed; it does not switch nesting on or off. The obsolete <code>full_nested</code> result alias has been removed; old UI snapshots using that key remain readable only for extended-grid compatibility.</p>
+<p>Q² is R² calculated from pooled out-of-fold predictions in original y units. Feature selection, Stepwise selection, tuning and scaling are repeated on outer-training data; all data-driven steps are also nested inside each inner-tuning training fold. Small data sets still produce high-variance estimates; nesting does not create information.</p>
+<h2>7.3 Repeats and representative results</h2>
+<p>Table metrics are means across non-NaN repeat values, with descriptive population SD only when at least two repeat values are finite and every non-NaN value is finite. SD is Undefined for a single repeat; zero is never used to imply measured repeat stability. This SD is not an independent-sample standard error. Each metric exports completed, not-NaN and finite counts; requested and completed repeat totals are separate.</p>
+<p>The <b>representative repeat is prespecified as the first completed repeat</b> (normally seed 42), without inspecting training, Q² or external metrics. Equations, deployment models, plots, GT rows and fixed-prediction intervals all use that same representative. Highest-external-R² results are retained only in explicitly exploratory descriptive fields and never supply the representative equation or deployment pipeline. The representative index/seed and full split hash are exported separately from external-best index/seed/split/status. RAP_RESULT_CONTRACT_3 supplies stored representative wording to plots, statistical checks, Methods, interval reports and every calibration/validation prediction row. Methods reports representative Q² and averaged Q²; it never calls the Q² of the maximum-external-R² repeat the “best Q².” Summary fields <code>R2/RMSEP/CCC/RPD_External_Best_R2_Repeat</code> describe one exploratory repeat selected only by maximum external R², not independently optimal RMSEP/CCC/RPD values. If no repeat has finite external R², external-best identity is empty and status is <code>undefined_no_finite_external_r2</code>; repeat zero is not substituted. Representative and external-best GT undefined reasons are separate.</p>
+<div class="note"><b>Selection boundary:</b> Final model-family choice uses calibration-only nested Q². Because the workbook contains holdout metrics for all candidate models, its all-model holdout ranking is exploratory. Follow Final_Evaluation_Protocol: freeze the calibration-selected specification and evaluate it once on genuinely untouched external observations.</div>
+</section>
+<section id="models">
+<h1>8. Models and hyperparameter tuning</h1>
+<table><thead><tr><th>Model</th><th>Tuning</th><th>Target scaling</th></tr></thead><tbody>
+<tr><td>OLS MLR</td><td>None</td><td>No</td></tr>
+<tr><td>PLSR</td><td>Components; at most 2 Fast or 5 Full</td><td>Internal PLS scaling</td></tr>
+<tr><td>PCR</td><td>Principal components; at most 2 Fast or 5 Full</td><td>No</td></tr>
+<tr><td>Ridge</td><td>Alpha grid</td><td>Yes</td></tr>
+<tr><td>Lasso</td><td>Alpha grid</td><td>Yes</td></tr>
+<tr><td>ElasticNet</td><td>Alpha grid; l1_ratio 0.5</td><td>Yes</td></tr>
+<tr><td>SVR (RBF)</td><td>C grid; epsilon 0.05 in scaled-y units</td><td>Yes</td></tr>
+<tr><td>Random Forest</td><td>Depth/leaf/estimators: Fast holdout or Full two-repeat inner CV for n≥10; fixed defaults below 10</td><td>No</td></tr>
+<tr><td>Extra Trees</td><td>Depth/leaf/estimators: Fast holdout or Full two-repeat inner CV for n≥10; fixed defaults below 10</td><td>No</td></tr>
+<tr><td>Gradient Boosting</td><td>Depth/leaf/estimators: Fast holdout or Full two-repeat inner CV for n≥10; fixed defaults below 10</td><td>No</td></tr>
+<tr><td>Gaussian Process</td><td>Initial RBF length-scale grid; kernel optimization</td><td>Yes</td></tr>
+<tr><td>kNN</td><td>Neighbor-count grid</td><td>No</td></tr>
+<tr><td>MLP</td><td>Alpha grid; fixed hidden layers (30, 15)</td><td>Yes</td></tr>
+<tr><td>Stepwise MLR</td><td>Forward/backward selection safeguards</td><td>No</td></tr>
+</tbody></table>
+<p>Convergence and relevant numerical/optimizer warnings are collected across all repeats and exported. A finite prediction does not by itself make a converged or well-identified model. Inspect warnings, residual behavior and external performance. GPR reporting distinguishes the CV-selected initial RBF length from the final optimizer state and exports fitted kernel, constant amplitude, final RBF length and theta. MLP reporting exports iteration count, maximum budget, budget-reached status and final training loss; these optimization diagnostics are not predictive validation.</p>
+<p>Inner grid search accepts only candidates with finite pooled out-of-fold predictions and a finite score. Expected estimator/numerical failures are isolated per candidate and exported with candidate index, value, status, score and error. Selection maximizes finite inner-CV R²; if no candidate is valid, the documented default is used and explicitly labelled. PLSR/PCR component and kNN neighbor grids are capped using the smallest actual inner-training fold, including unequal-group designs. PLSR/PCR reporting distinguishes the selected candidate count from the actual fitted component count after feature/sample caps, for both the representative fit and every outer fold. kNN metadata is generated from the executable tuning rule: <code>max_k=min(10,max(1,n//3),max(1,min_inner_train))</code>; Full evaluates 1 through max_k and Fast evaluates the documented subset.</p>
+<h2>8.1 Stepwise safeguards</h2>
+<p>Stepwise applies sample-size variable caps, stricter entry thresholds and a quick internal-CV Q² gate exactly when <code>12 &lt;= n &lt; 50</code>. Its optional small-sample BIC safeguard is a <b>per-predictor</b> penalty, not a constant that cancels from candidate comparisons. With <i>p</i> selected predictors and residual sum of squares RSS, the implemented criterion is:</p>
+<div class="formula">BIC = n log(RSS/n) + (p + 1 + bic_extra × p) log(n)</div>
+<p>The intercept-only null has <i>p</i> = 0 and therefore no extra penalty. <b>Forward entry</b> requires the applicable p-enter threshold, BIC improvement relative to the current model and, exactly when <code>12 &lt;= n &lt; 50</code>, the quick-CV gate. A positive <code>bic_extra</code> therefore discourages additional predictors. <b>Backward removal is different:</b> the highest-p-value predictor is removed when its p-value exceeds <code>p_remove</code>, and removal repeats until every remaining eligible predictor satisfies that threshold or a numerical stopping condition occurs. BIC and quick-CV state are refreshed afterward and do not veto removal. Outer forward/backward cycles stop if a previously visited feature set is encountered. Selection is numerically conditioned on training-only standardized X/y, so selected original-column indices are invariant to measurement units. Full-rank candidate covariance uses SVD of the intercept-plus-scaled-predictor design; absolute standard-error offsets and pinv(XᵀX) are not used. The first candidate is compared with the intercept-only BIC baseline. Every eligible forward candidate is evaluated before selection; candidates are ranked deterministically by entry p-value, BIC, quick-CV and finally a SHA-256 digest of the standardized training-feature content. This removes sequential candidate-update dependence and makes selection invariant to predictor enumeration order, including exact numeric ties between nonidentical columns.</p>
+<p>All Stepwise p-values are <b>screening criteria within a data-driven search</b>, not confirmatory post-selection inference for the final selected model. The executable policy is centralized and boundary-tested at n=11, 12, 49 and 50.</p>
+<p>Backward <code>p_remove</code> applies at every nonempty state, including one- and two-predictor models. If no predictor remains, Stepwise fits an explicit <b>intercept-only model</b>: every prediction is the training-response mean and the raw equation has a finite intercept with an empty feature/coefficient vector. This is an honest no-supported-predictor policy, not an arbitrary forced univariate model. The former strongest-|r| fallback has been removed. Fixed-specification Y-scrambling handles the zero-column design directly. Ordinary post-selection coefficient inference remains invalid and is not reported.</p>
+<h2>8.2 Model-family failure isolation</h2>
+<p>An exception in one model family does not abort other requested families. Cancellation remains separate control flow. Failed GUI rows display Undefined metrics and a failed status; <b>Model_Execution_Status</b> records the failed repeat, true completed/attempted/unattempted repeat counts, exception type, error and traceback tail. Successful earlier repeats are retained as strict-JSON partial provenance, but partial metrics are never promoted to completed model results or replaced by zero. Run metadata counts requested, completed and failed families. Partial and all-failed workbooks retain explicit execution accounting; no predictions or metrics are fabricated for failed models.</p>
+</section>
+<section id="metrics">
+<h1>9. Metrics and statistical interpretation</h1>
+<div class="formula">R² = 1 − SS_res / SS_tot</div>
+<div class="formula">RMSE = sqrt(mean((y − ŷ)²))</div>
+<div class="formula">CCC = 2ρσ_yσ_ŷ / (σ_y² + σ_ŷ² + (μ_y − μ_ŷ)²)</div>
+<div class="formula">RPD = sample SD(y, ddof = 1) / RMSE</div>
+<p>CCC uses population variances and covariance. RPD uses sample SD. A perfect nondegenerate prediction can produce infinite RPD. RPD bands are context-dependent conventions, not universal quality laws.</p>
+<p><b>Undefined statistics remain undefined.</b> Constant targets or predictions, insufficient observations, nonfinite values and zero denominators produce NaN/Undefined rather than zero. Excel includes GT undefined reasons and counts bootstrap replicates excluded because R² or CCC was undefined.</p>
+<h2>9.1 Baseline skill, screening conventions and application acceptance</h2>
+<p>The headline result is driven by <b>averaged Q² and external R²</b>, not by a representative-repeat GT pass. R² and Q² compare prediction error with a horizontal mean-based baseline. A negative value means worse than that baseline; zero means no improvement. Both therefore receive an explicit <b>Fail — no baseline predictive skill</b> status (Chicco et al., 2021). This is a baseline-skill conclusion, not a claim that one universal R² threshold fits every scientific application.</p>
+<table><thead><tr><th>Statistic</th><th>Implemented interpretation</th><th>Scope and limitation</th></tr></thead><tbody>
+<tr><td>Q²_CV</td><td>≤0: baseline failure. 0–0.5: weak/below screen. ≥0.5: pass under the stated QSAR screening convention.</td><td>The 0.5 convention is QSAR-derived (Tropsha et al., 2003), not a universal biological quality law.</td></tr>
+<tr><td>R²_Ext</td><td>≤0: baseline failure. 0–0.6: weak/below screen. &gt;0.6: pass of the external-R² GT component.</td><td>The strict &gt;0.6 rule is one component of the GT/QSAR convention (Golbraikh &amp; Tropsha, 2002), not stand-alone proof.</td></tr>
+<tr><td>RMSEC / RMSEP</td><td>Negative values are invalid. Optional user limits produce explicit pass/fail in response units.</td><td>Without a user/domain tolerance, RMSE is descriptive; no unit-free universal numeric cutoff is imposed.</td></tr>
+<tr><td>NRMSEC/SD / NRMSEP/SD</td><td>Mean per-repeat RMSE divided by sample SD. Values below/above one describe error relative to target dispersion.</td><td>Unitless but still dataset- and variance-dependent; complements rather than replaces R² and application tolerances.</td></tr>
+<tr><td>CCC</td><td>Negative: concordance failure. Below 0.85: below optional QSAR benchmark. ≥0.85: pass of that benchmark.</td><td>The 0.85 proposal is QSAR-specific (Chirico &amp; Gramatica, 2012). CCC is not stand-alone accuracy proof, and fixed excellent/poor labels can mislead (Wadoux &amp; Minasny, 2024).</td></tr>
+<tr><td>RPD</td><td>&lt;1 weak context; 1–2 limited; 2–3 useful and ≥3 strong only under optional soil/NIR-style heuristic bands.</td><td>Context-dependent heuristics, not universal biological acceptance criteria. Infinite RPD at zero RMSE triggers precision/leakage review.</td></tr>
+<tr><td>R²_Train / adjusted R²</td><td>Calibration-fit diagnostics, with negative adjusted R² interpreted as poor adjusted fit/df penalty.</td><td>Neither establishes validation quality. Non-OLS adjusted-R² values remain explicitly labelled df proxies.</td></tr>
+</tbody></table>
+<p>Optional <b>RMSEC ≤</b> and <b>RMSEP ≤</b> entries are located below the main controls. They express application requirements in the original response units. Blank entries leave application-level error acceptance unassessed; they do not create a default universal tolerance. The overall status combines averaged baseline/skill screens and any supplied tolerance, while representative GT remains secondary.</p>
+<h2>9.2 Adjusted R², residual s and Fisher F</h2>
+<p>For OLS, effective design rank is calculated from the actual intercept-plus-standardized-predictor fitted matrix, making the rank decision invariant to predictor units; adjusted R² uses that rank. OLS_Effective_Design_Rank is an OLS-only field; other models report Fitted_Predictor_Count separately and never relabel predictor count as effective rank. PLSR/PCR use component counts. Ridge uses all fitted predictors as a descriptive upper-bound proxy; Lasso/ElasticNet count coefficients in scaled-y coordinates with a relative numerical floor, making these proxies response-unit invariant. Repeat_Provenance and the JSON sidecar record model df, residual df, proxy type, coefficient floor, OLS rank and fitted predictor count for every repeat. Summary, equation, Methods and saved-model fields describe the representative repeat and identify that scope; nonlinear models remain not applicable. Classical residual s and Fisher F are reported only for prespecified, full-rank, unpenalized OLS with positive residual degrees of freedom, no requested feature selection and no grouped-error design. Rank-deficient, post-selection or nonpositive-residual-df cases return Undefined s/F. Grouped OLS returns <code>descriptive_only_grouped_errors</code> and NaN s/F because group-disjoint validation alone does not justify independent-error classical inference.</p>
+<h2>9.3 Golbraikh–Tropsha criteria</h2>
+<p>The Pass decision uses R² &gt; 0.6, absolute |R²−R₀²| &lt; 0.1, absolute |R²−R₀′²| &lt; 0.1, and both through-origin slopes between 0.85 and 1.15. These are convention-based heuristics evaluated on the prespecified representative repeat, secondary to averaged Q²/R² quality; they are not proof of predictive validity. Status is Undefined when the calculation is not mathematically supported.</p>
+<h2>9.4 Pairwise model comparisons</h2>
+<p>When models share identical test samples, absolute errors are compared using paired two-sided Wilcoxon signed-rank tests. Without groups, the analysis unit is the validation row. With groups, absolute errors are first averaged within each group and the test compares paired group-mean errors; more than five validation groups are required. Exports identify the analysis unit, compared-unit count and validation-row count. Invalidly paired representative-repeat comparisons are skipped with an explanation.</p>
+<p>The multiplicity family contains only <b>valid, completed Wilcoxon tests with finite p-values in [0,1]</b>. For <i>m</i> such tests sorted by ascending raw p-value, Holm applies <code>(m − rank + 1) × p</code> followed by a forward cumulative maximum; Benjamini–Hochberg applies <code>p × m / rank</code> followed by a reverse cumulative minimum; Bonferroni applies <code>m × p</code>. All adjusted values are clipped to 1 and mapped back to the original model-pair order.</p>
+<p>Model_Pairwise_Tests lists every planned pair, including skipped, failed and undefined comparisons, with <code>N_Pairs_Planned</code>, <code>N_Tests_Valid</code>, <code>N_Tests_Excluded</code>, status, warning and error fields. Nonfinite or out-of-range p-values remain Undefined and never enter the completed-test correction family; their significance labels are <b>Undefined</b>, not “No.” These pairwise comparisons remain exploratory after model selection.</p>
+<h2>9.5 Bootstrap intervals</h2>
+<p>External_CI_Representative calculates percentile 95% intervals for R², RMSEP and CCC from fixed predictions without refitting. Without groups it uses a row-pair bootstrap. With groups it resamples whole clusters with replacement and includes every row from each selected group. The sheet records the bootstrap method, group count, excluded undefined replicates, interval-precision class and warning. Fewer than 10 groups is labelled <b>very coarse</b>; 10–19 is <b>low precision</b>; 20 or more remains exploratory. Neither interval includes uncertainty from model fitting, feature selection, tuning or family choice. The predictions and the exported R², RMSEP and CCC point estimates all come from the same prespecified representative, not an external-best repeat or repeat average. These warnings do not convert a small-cluster interval into a confirmatory population interval.</p>
+</section>
+<section id="diagnostics">
+<h1>10. Equations, importance and diagnostics</h1>
+<h2>10.1 Equations</h2>
+<p>Linear equations are converted to original raw feature units. PCR reconstruction includes both the PCA score-space intercept and the PCA mean offset, so <code>predict(X)</code> agrees with <code>intercept + X @ coefficients</code> even for nonzero-mean raw inputs. GUI and Excel equations use the same formatting helper, high numeric precision and retain every finite nonzero coefficient, including coefficients below 10<sup>−12</sup>; no absolute raw-unit display threshold silently removes terms. Numeric raw-unit coefficients are also exported separately. Tree and nonlinear models never receive fabricated linear equations.</p>
+<h2>10.2 Importance bases</h2>
+<ul>
+<li>Linear models: coefficients standardized in both X and training y, calculated as <code>beta_standardized = model.coef_ / population_SD(y_train)</code> when the model was fitted on standardized X. If training-target SD is zero, importance is Undefined.</li>
+<li>Tree models: impurity-based feature importance.</li>
+<li>Other nonlinear models: univariate absolute correlation, explicitly labelled as a proxy.</li>
+<li>PLSR: VIP scores may additionally be exported.</li>
+</ul>
+<p>Importance is not causal evidence. Raw-unit coefficients and standardized importance are separate columns and should not be interchanged. The standalone all-model importance workbook sanitizes illegal Excel characters, enforces the 31-character limit and avoids case-insensitive title collisions, including for <b>MLP / ANN</b>. Every model sheet retains its full model name in a Model column; an empty run produces an explicit Run_Outcome sheet.</p>
+<h2>10.3 Statistical diagnostics, ranges and symbols</h2>
+<p>The <b>Regression Equations &amp; Coefficients</b> tab displays the overall averaged-quality result first, followed by averaged metrics, validation-design checks, representative GT components, tuning-grid checks and equation-integrity checks. <b>Model_Statistical_Checks</b> is generated from exactly the same rows.</p>
+<table><thead><tr><th>Symbol</th><th>Meaning</th><th>Important limit</th></tr></thead><tbody>
+<tr><td>✓</td><td>A clearly stated statistical screen, user tolerance or computational check passed.</td><td>A convention/component pass is not independent proof of scientific validity.</td></tr>
+<tr><td>△</td><td>Weak/below-screen, descriptive, context-dependent or application acceptance not specified.</td><td>Read the scope and reference; this is not a universal quality label.</td></tr>
+<tr><td>✗</td><td>Baseline-skill, user-tolerance, validation-independence, GT, domain or equation-parity failure.</td><td>A representative GT pass cannot override failed averaged Q²/R².</td></tr>
+<tr><td>—</td><td>Undefined, incomplete or unverified.</td><td>Undefined is never converted to zero or a passing result.</td></tr>
+</tbody></table>
+<p>GT components retain their accepted ranges: external R² &gt; 0.6; both absolute R² differences &lt;0.1; and both through-origin slopes within 0.85–1.15. Relative GT differences remain descriptive. Parameter rows check actual evaluated-grid membership. Linear models receive both a finite/aligned coefficient-structure check and a <b>numerical raw-equation prediction-parity check</b>: <code>intercept + X_raw · coefficients</code> must reproduce stored fitted predictions within scale-aware tolerance. Finite but deliberately altered coefficients therefore fail even when their structure looks valid.</p>
+<p>Validation-design rows report shared group labels, exact cross-set feature/X+y matches and duplicate rows. Absence of exact overlap is a useful screening result, not proof of independent sampling.</p>
+<div class="note"><b>Interpretation boundary:</b> The overall result distinguishes baseline failure, sourced screening conventions and application-specific acceptance. It does not certify causality, field validity, experimental independence or biological usefulness.</div>
+<h2>10.4 Residual and distance diagnostics</h2>
+<p>Residuals are y−ŷ. Residual flags use a robust MAD z-score with a relative numerical floor, so scaling the residuals does not change the flags. Validation squared Mahalanobis distances use the training feature matrix as their reference. They are feature-space distances, not automatically Hotelling-T² inferential statistics or regression leverage. For independent rows, only a full-rank, well-conditioned, unregularized covariance with valid degrees of freedom permits the classical new-observation F control limit:</p>
+<div class="formula">D²_limit = [p(n+1)(n−1) / (n(n−p))] F_0.95(p, n−p)</div>
+<p>Singular or ill-conditioned covariance uses an explicitly recorded regularized pseudoinverse and descriptive robust upper-tail thresholds, never the classical F limit. Grouped calibration or validation data always suppress that independent-row F limit and use <code>robust_upper_tail_grouped_dependence_no_F_limit</code>; flags are descriptive only. Both the main residual plot and the separate distance-diagnostics window receive the stored validation groups. Exports record covariance rank/condition, regularization, dependence design and limit basis. States distinguish <code>complete</code>, <code>insufficient_observations</code> and <code>residual_only_distance_failed</code>. Residual, distance, squared-distance and combined flag counts are separate; combined <code>n_outliers</code> is NaN unless diagnostics are complete. GUI plots suppress invalid F limits and nonfinite percentiles.</p>
+<p>The residual × feature heatmap is a cross-product display, not an additive decomposition of prediction error.</p>
+<h2>10.5 SHAP</h2>
+<p>If SHAP is installed, linear, tree and optional kernel explainers are available. PLS/PCR linear SHAP is labelled approximate. Explained and background rows are seeded samples of actual training observations, not the first N rows or synthetic k-means backgrounds. The Excel export records sampling seeds, local indices and original zero-based source-row IDs for both explained and background rows, plus row-level SHAP values when dimensions permit. Legacy five-item render payloads remain supported. Computation runs in a background worker; failures use the explicitly labelled importance fallback.</p>
+</section>
+<section id="scramble">
+<h1>11. Y-scrambling</h1>
+<p>Two modes are available:</p>
+<ul>
+<li><b>Full pipeline (recommended default):</b> starts from the original base predictors and repeats adaptive feature selection, Stepwise, preprocessing, tuning and scaling in nested Q² for every permuted response.</li>
+<li><b>Fixed specification (fast conditional):</b> starts from the observed-y representative deployment matrix <code>Xtr</code>, freezes its selected features and hyperparameters, refits fold scalers/models, and does <b>not</b> repeat adaptive feature selection, Stepwise or tuning. Its inferential scope is conditional on that observed-y specification, not a test of the full adaptive pipeline.</li>
+</ul>
+<p>With valid null values, the reported p-value is:</p>
+<div class="formula">p = (number of null statistics ≥ real statistic + 1) / (n_valid + 1)</div>
+<p>This is a <b>Monte Carlo permutation p-value with the +1 correction</b>, not an exhaustive exact permutation p-value. Failed permutations are counted and excluded, never replaced with R² = 0. Differential failures produce a conditional-p warning. A nonfinite real statistic aborts the test.</p>
+<p>The default request is <b>199 permutations</b>. The finest possible reported p-value is <code>1/(n_valid+1)</code>; therefore fewer than 19 valid permutations cannot reach α = 0.05. Before starting a design that cannot reach that resolution, the GUI displays a warning and requests confirmation. The JSON report stores the resolution check and warning. A larger permutation count improves Monte Carlo resolution but does not repair an invalid exchangeability design.</p>
+<p>The GUI exposes four explicit exchangeability designs:</p>
+<ul>
+<li><b>Auto:</b> within-group permutation when groups exist; unrestricted row permutation otherwise.</li>
+<li><b>Within groups:</b> permutes responses separately inside each group, preserving every group’s response multiset. It tests within-group association under within-group exchangeability, not a universal between-group null; singleton-only group designs are rejected.</li>
+<li><b>Whole groups:</b> permutes complete response vectors among equal-sized groups. Unequal group sizes are rejected, and valid use requires exchangeable clusters.</li>
+<li><b>Unrestricted:</b> ordinary row permutation, available only as an explicit exchangeability choice when groups exist.</li>
+</ul>
+<p>The JSON report includes the applied design and exchangeability note, explicit fixed-versus-full procedure scope, frozen observed-y specification where applicable, steps repeated and not repeated, starting matrix, seeds, null values, failure reasons, model context, selected representative features, run ID, data hash and grouped-validation status. The GUI and displayed summary state the same conditional/full-pipeline distinction.</p>
+</section>
+<section id="deployment">
+<h1>12. Saving models and predicting new samples</h1>
+<p>New saves use <b>RAP_MODEL_7</b> and closed_pipeline_gen_v5. The payload stores plain reconstruction arguments and legacy compatibility fields. RAP_MODEL_5 and RAP_MODEL_6 files remain accepted. Unsupported formats and explicit cross-distribution payloads are rejected.</p>
+<p>Saved payloads include application version, canonical source hash, run metadata and training provenance: feature-selection status, importance basis, OLS inference status, adjusted-R² df/proxy/floor, complete repeat references, outer-fit stability, representative repeat and split hash, actual fold counts, deployment tuning and diagnostic status, prespecified representative policy/metrics, exploratory external-best fields, averaged-quality status, application tolerances and independence diagnostics. They also store training-only raw-feature minimum/maximum metadata as the calibration domain. RAP_MODEL_7 remains the format because these are additive metadata changes; the prediction pipeline structure is unchanged. Loading warns when saved and running scikit-learn versions or application build hashes differ; revalidation or the original environment is recommended. Hash mismatch does not block trusted backward-compatible loading, and a hash match identifies identical source bytes rather than certifying scientific validity.</p>
+<div class="note"><b>Security:</b> Joblib/pickle loading can execute code. Load only trusted model files. The file-dialog warning is a necessary safeguard, not a sandbox.</div>
+<p>Prediction prefers exact feature names and preserves the saved feature order. If names do not match, positional alignment requires explicit confirmation. Required features must otherwise be present. Duplicate input columns and duplicate required saved-model predictor names are rejected explicitly as ambiguous, including direct ClosedPipeline use. Numeric cleaning handles decimal commas, text, missing values and infinities. The prediction workbook contains <b>Predictions</b>, <b>Skipped_Rows</b> and <b>Prediction_Metadata</b>. Every predicted or skipped row has <code>Original_Source_Row_Zero_Based</code>, defined as its physical zero-based data-row position after header parsing, never an arbitrary dataframe index. Skipped rows include the reason and missing/nonfinite predictor names. Metadata records input/predicted/skipped counts, model/run/training-data hashes, saved-model and prediction-input hashes, saved/running application versions and SHA-256 values, application-build warning, format versions and saved/current scikit-learn versions. Model/input hashing and file reading are guarded by the GUI exception path. A same-basename <code>.overflow.json</code> companion preserves every oversized Excel cell losslessly with its sheet, row, column, length, SHA-256 and original text.</p>
+<p>Prediction-domain diagnostics compare every numeric predictor cell with the saved training-only raw-feature range. Predicted rows include <code>Calibration_Domain_Status</code> and <code>Outside_Calibration_Features</code>; Prediction_Metadata records domain status, warning, affected-row/cell counts and row-level JSON details. The GUI warns before saving predictions outside those ranges. Range flags diagnose extrapolation only: they do not prove that in-range predictions are valid or that every out-of-range prediction is wrong. Legacy payloads without domain metadata report <code>domain_metadata_unavailable</code>, never a false domain pass.</p>
+<p>The closed pipeline applies stored legacy Mean Centering references when required, then the saved scaler and fitted estimator. It does not center or scale using the new prediction file. The implementation separates trusted-model loading/validation, input alignment, numeric cleaning, closed/legacy reconstruction, prediction-table construction and workbook writing. The actual GUI save/load/predict workflow and fresh-process joblib reconstruction are both tested.</p>
+</section>
+<section id="reports">
+<h1>13. Excel, Methods and reproducibility reports</h1>
+<p>The Excel analysis report contains up to nineteen worksheets:</p>
+<ol>
+<li>Summary_and_Validation</li><li>External_CI_Representative</li><li>Methods</li><li>Run_Manifest</li><li>Model_Equations</li><li>Model_Statistical_Checks</li><li>Calibration_Values</li><li>Validation_Values</li><li>Feature_Importances</li><li>Calibration_Model_Selection</li><li>Final_Evaluation_Protocol</li><li>Model_Comparison</li><li>Model_Pairwise_Tests</li><li>Group_Membership (grouped runs)</li><li>Repeat_Provenance</li><li>Split_Membership</li><li>Q2_Fold_Membership</li><li>Inner_Tuning</li><li>Model_Execution_Status</li>
+</ol>
+<p><b>Model_Statistical_Checks</b> exports Model, Group, Statistic, Value, Reference_or_Accepted_Range, Symbol, Status, Scope, Rule_Type and Interpretation. It uses exactly the same diagnostic-row builder as the equation tab. Averaged baseline-skill failures, sourced screening conventions, user tolerances, representative GT, tuning-grid membership, independence diagnostics and raw-equation prediction parity remain explicitly distinct categories.</p>
+<p><b>Calibration_Model_Selection is the final model-family ranking.</b> It uses only calibration pooled nested out-of-fold Q² and contains no holdout metrics. It additionally summarizes all recorded outer fits: number of fits, unique feature sets, selected-feature-count range/mean, per-feature selection frequencies and tuned-alpha/component/tree counts. <b>Model_Comparison is exploratory:</b> it ranks holdout RMSEP and warns that selecting a model from that sheet makes its holdout performance selection-contaminated. Freeze the calibration-selected specification before one final evaluation on untouched external data.</p>
+<p>Reports use stored run metadata rather than later widget edits. External mode records “External fixed set” and no test fraction. Grouped runs record the grouping column, group count, group-aware policy, alignment reports and label mappings. Methods and Run_Manifest include requested/actual folds, selector diagnostics and fallback reasons, Stepwise intercept-only status and no-supported-predictor reason, selected and actual fitted PLSR/PCR components, importance basis, OLS-only effective design rank, fitted predictor count, OLS inference status, detailed diagnostic state, representative split hash and warnings from all repeats. Methods, Run_Manifest and the provenance sidecar retain the <b>full 64-character dataset SHA-256</b>; a separate 16-character prefix is provided only for compact display. Y-scramble JSON reports likewise distinguish the full hash from its display prefix.</p>
+<p>Calibration and validation prediction sheets identify the representative repeat, original zero-based source-row positions and groups. Every row includes dynamic representative provenance text plus <code>Representative_Repeat_Zero_Based</code>, <code>Representative_Repeat_Seed</code> and <code>Representative_Split_SHA256</code>; these sheets never describe representative predictions as an external-best repeat. Group_Membership provides model-specific representative-repeat original-row/group mappings with model name, repeat index/seed and split hash. Full repeat split memberships and Q² outer-fold local memberships remain deduplicated by SHA-256 in the run registries; model-repeat records reference them without duplicating sample-index arrays. Repeat_Provenance, Split_Membership, Q2_Fold_Membership and Inner_Tuning normalize those references into workbook rows. Q2_Fold_Membership is design-level and is not duplicated per model; Repeat_Provenance retains every model-to-design link and per-repeat adjusted-R² df/proxy/floor/rank/count fields. Inner_Tuning remains model/repeat/fold-specific and now includes selected-feature names/counts, chosen alpha/components/tree, actual components, selector status and final optimized-model metadata alongside the original tuning JSON. External_CI_Representative identifies prespecified-representative predictions and row-pair or whole-cluster bootstrap; Model_Equations includes adjusted-R² df/proxy, OLS-only rank, fitted predictor count, selected and actual fitted component counts, per-outer-fold actual counts, Stepwise intercept-only status and inference status. Model_Execution_Status accounts for successful and failed requested model families without fabricating failed-model metrics. Nonlinear/tree impurity importance is never placed in the raw-unit equation-coefficient column.</p>
+<p>A same-basename <code>.provenance.json</code> companion uses <b>RAP_PROVENANCE_2</b>. It stores each unique run-metadata document once in a content-SHA-256 registry, with lightweight per-model metadata references, plus complete model-repeat records and representative/deployment tuning. This removes redundant metadata copies without losing information. Excel text cells longer than 32,767 characters are never silently truncated. Every such cell is registered in an <code>RAP_EXCEL_OVERFLOW_1</code> companion with cell ID, sheet, Excel row, column, original character count, UTF-8 SHA-256 and the complete original string. Main reports embed this registry in their provenance sidecar; prediction, SHAP and importance workbooks write a same-basename overflow JSON. The pointer in Excel contains the cell ID and hash, and the companion also records the completed workbook SHA-256.</p>
+<p>Summary metrics may be repeat averages while p, equations and representative GT belong to the representative repeat; External_CI_Representative is the exception to average-labelled headline metrics because its point estimates deliberately match the representative intervals. The Summary export schema is <code>RAP_SUMMARY_3_EXTERNAL_BEST_STATE</code>. Explicit external-best-R²-repeat fields are accompanied by repeat index, seed, split hash and selection status. When no finite external R² exists, those identities are empty and the metrics/GT are Undefined. Requested/completed repeats, per-metric completed/not-NaN/finite counts and provenance columns distinguish them. Adjusted-R² summary df/proxy/floor fields are explicitly representative-repeat values, while Repeat_Provenance supplies corresponding fields for every repeat contributing to the average. Models with undefined RMSEP are placed last and labelled Unranked rather than receiving a misleading numerical rank.</p>
+</section>
+<section id="external-tool">
+<h1>14. External fixed-prediction analysis tool</h1>
+<p>The command-line tool evaluates fixed Actual/Predicted pairs without fitting a model. It accepts CSV or Excel, removes incomplete/nonfinite pairs and computes R², RMSEP, MAE, actual-minus-predicted bias, CCC and RPD. By default intervals use the row-pair bootstrap; <code>--group GROUP_COLUMN</code> selects whole-cluster resampling. Fixed-prediction point metrics, bootstrap calculations and cluster-interval reliability use the same canonical implementation as the application and treatment-sensitivity tool; numerical parity is tested.</p>
+<pre># Row-pair bootstrap
+python tools/external_validation_analysis.py external_predictions.csv \
+  --actual Actual --pred Predicted \
+  --n-boot 2000 --seed 2026 --out external_validation.json
+
+# Whole-cluster bootstrap
+python tools/external_validation_analysis.py external_predictions.csv \
+  --actual Actual --pred Predicted --group Plot \
+  --n-boot 2000 --seed 2026 --out external_validation_grouped.json</pre>
+<p>If <code>Actual</code> is absent, <code>Original_y_Validation</code> is tried. JSON undefined values are represented as null. The report records the input hash, columns, removed original zero-based row positions, group column/count, bootstrap method, seeds, interval exclusions and the fixed-prediction interpretation.</p>
+<h2>14.1 Supplied DATA.xlsx: reproducible same-file holdout</h2>
+<p>The packaged <code>tools/run_attached_data_validation.py</code> reads sheet <code>analsis all</code>, uses <b>Y</b> as the response and <b>X1–X5</b> as predictors, excludes <b>NO</b> as an identifier and uses <b>Genotypes</b> only for group-disjoint splitting. Complete-case filtering retains 65 of 72 rows and removes original zero-based rows 11, 12, 39, 42, 45, 47 and 57. Before any fitting, seeded GroupShuffleSplit (seed 2026, requested test size 0.30) assigns 44 rows from genotypes 1, 2, 3 and 6 to calibration and 21 rows from genotypes 4 and 5 to held-out evaluation. Row and genotype disjointness are asserted.</p>
+<p>Full mode, Raw X, no feature selection and all 14 models are used. Five requested outer folds are capped at four available calibration groups; inner tuning requests three folds. The workflow exports GUI-compatible calibration/held-out CSVs, exact source-row and genotype membership, the complete application workbook and provenance sidecar, all-model held-out predictions, fixed-prediction cluster-bootstrap analysis, a run summary and <code>Heldout_Predicted_vs_Actual.png</code>. It also reconstructs each saved closed pipeline and each linear raw-unit equation and requires agreement with stored held-out predictions within 10<sup>−8</sup>.</p>
+<pre>xvfb-run -a python3 tools/run_attached_data_validation.py \
+  attached_data_validation/DATA.xlsx RegressionAnalyzerPro.py \
+  attached_data_validation --n-boot 2000</pre>
+<p>Gaussian Process regression ranked first by <b>calibration-only nested Q²</b> and also had the best exploratory held-out RMSEP: nested-CV Q² = 0.990299, held-out R² = 0.999727, RMSEP = 0.082985, CCC = 0.999862, RPD = 61.966 and GT = Passed. MLP and kNN were next by calibration Q²; SVR and MLP were next by exploratory held-out RMSEP (0.546193 and 0.616933, respectively). The selected predictions carry an explicit calibration-only selection label. These unusually strong values were checked by independent metric recalculation, source-row uniqueness checks and residual review; they are not accepted solely because the application printed them.</p>
+<div class="note"><b>Not independent field validation:</b> calibration and held-out rows come from the same supplied file. Only two genotypes are held out, so grouped Wilcoxon comparisons are unavailable and all 91 model pairs are explicitly exported as skipped; two-cluster percentile intervals carry a very-coarse warning. GPR was not selected by the holdout ranking, but its same-file performance is still not independent confirmation. A frozen model must still be tested on an untouched experiment, site or season before biological or field-validity claims.</div>
+</section>
+<section id="workflow">
+<h1>15. Recommended agronomic workflow</h1>
+<h2>Stage A — Design and baseline</h2>
+<ol>
+<li>Define the experimental unit, response, predictors, group/block structure and final independent confirmation set before modeling.</li>
+<li>Align X and y by sample ID, using the built-in exact ID-set alignment or a verified external join. If positional pairing is used, inspect row order and removed rows explicitly.</li>
+<li>For repeated observations within plots or other units, select the appropriate group column and use grouped Random Split.</li>
+<li>Start with Raw X, no feature selection, Fast speed and compact OLS/PLSR/Ridge/ElasticNet candidates.</li>
+<li>Inspect Q², RMSEP, CCC, residual patterns and warnings before training R².</li>
+</ol>
+<h2>Stage B — Sensitivity and nonlinear candidates</h2>
+<ol>
+<li>Compare correlation/VIP selection as sensitivity analyses, not as a contest for the highest external score.</li>
+<li>Use interval selection only for scientifically ordered predictors.</li>
+<li>Add SVR, kNN, trees or GPR only when sample size and design support them. Treat MLP cautiously on small trait data sets.</li>
+<li>Use repeated splits for stability distributions, not to locate a lucky test partition.</li>
+<li>Move to Full mode after the workflow and convergence behavior are understood.</li>
+</ol>
+<h2>Stage C — Independent confirmation</h2>
+<p>Freeze the feature set, model family, tuning policy and deployment model. Evaluate fixed predictions on an untouched experiment, site or season. Do not refit, retune or select a best repeat using those external results. Report RMSEP in domain units, its application tolerance where specified, R², CCC, RPD/NRMSE context, residual diagnostics and fixed-prediction intervals. Negative or zero final R² is failure against the mean baseline, regardless of any earlier GT screen.</p>
+<p>The supplied DATA.xlsx exercise in Section 14.1 is a leakage-controlled software demonstration and same-file genotype holdout, not Stage C confirmation. Its displayed GPR is selected using calibration-only nested Q²; exploratory held-out rankings are reported separately and are not used for that selection. For a future independent file, freeze the calibration-selected model specification first and evaluate fixed predictions without rerunning model selection.</p>
+</section>
+<section id="testing">
+<h1>16. Testing, troubleshooting and publication checklist</h1>
+<h2>16.1 Running tests</h2>
+<pre># Linux headless
+xvfb-run -a python tests/run_all_tests.py RegressionAnalyzerPro.py \
+  --report VERIFICATION_REPORT.json
+
+# Desktop with a display
+python tests/run_all_tests.py RegressionAnalyzerPro.py \
+  --report VERIFICATION_REPORT.json
+
+# Optional real-SHAP integration
+python tests/test_shap_real.py RegressionAnalyzerPro.py</pre>
+<p>The non-SHAP runner collects 29 suites; the real-SHAP integration is separate. Any failed internal assertion in a packaged non-SHAP script produces a nonzero exit and an overall failed report. The final all-10 suite checks adversarial behavior, actual workbook accounting and application/tool numerical parity, not merely source tokens. Architecture assertions and static analysis confirm that no D-, E- or F-grade radon functions remain. This release’s real-SHAP run passed with SHAP 0.54.1. The supplied-data reproduction command is given in Section 14.1; its Validation_Run_Summary.json binds the outputs to the exact source and input hashes.</p>
+<p>For development verification, install <code>requirements-dev.txt</code> and run pyflakes and radon on the application and production tools. The complete 29-suite collection passed locally both in the current environment and at every declared minimum dependency version. The supplied GitHub Actions workflow runs static analysis and the non-SHAP suite on Ubuntu, Windows and macOS, the complete minimum-dependency suite on Ubuntu, plus real SHAP on Ubuntu. Native Windows/macOS execution was not performed here; CI configuration is not native-platform evidence.</p>
+<h2>16.2 Common warnings</h2>
+<ul>
+<li><b>Undefined CCC/R²/GT:</b> inspect target/prediction variance and sample count; do not interpret the result as zero performance.</li>
+<li><b>External missing predictors:</b> restore every calibration feature or deliberately rebuild the calibration design; do not silently intersect columns.</li>
+<li><b>Grouped Kennard–Stone message:</b> choose Random Split or remove grouping only if scientifically justified.</li>
+<li><b>Grouped-design preflight error:</b> reduce the test fraction/fold count or supply more independent groups; do not bypass the training-size or outer-fold group requirements.</li>
+<li><b>Permutation-design rejection:</b> within-group mode needs non-singleton groups; whole-group mode needs equal group sizes. Choose a design only when its exchangeability assumption is defensible.</li>
+<li><b>GPR/MLP convergence warning:</b> inspect optimizer bounds, grid policy, data scale and stability. The warning is exported for a reason.</li>
+<li><b>Small external n:</b> treat R², CCC, RPD, GT and intervals as low precision.</li>
+</ul>
+<h2>16.3 Publication checklist</h2>
+<ul>
+<li>Report the experimental unit, grouping, sample inclusion and source-data cleaning.</li>
+<li>Report the exact application hash, validation design, repeats, group policy and seeds.</li>
+<li>Report feature-selection status and whether all features were retained.</li>
+<li>Distinguish repeat averages from prespecified representative-repeat equations and predictions; do not deploy an external-best repeat.</li>
+<li>State which quality rules are baseline tests, QSAR screening conventions, context-dependent heuristics or user application tolerances.</li>
+<li>Inspect exact-row, duplicate and group-overlap diagnostics and describe the true experimental unit.</li>
+<li>Do not describe fixed-prediction intervals as including fitting or model-selection uncertainty.</li>
+<li>Report model warnings and convergence limitations.</li>
+<li>For grouped inference, identify the analysis unit, bootstrap resampling unit and permutation exchangeability design.</li>
+<li>Use an untouched external experiment for final claims and archive its fixed-prediction JSON.</li>
+<li>Archive the trusted RAP_MODEL_7 file, Methods text, Excel report, lossless provenance JSON sidecar and verification reports.</li>
+</ul>
+</section>
+<section id="references">
+<h1>17. Statistical references</h1>
+<p>Chicco, D., Warrens, M. J., &amp; Jurman, G. (2021). The coefficient of determination R-squared is more informative than SMAPE, MAE, MAPE, MSE and RMSE in regression analysis evaluation. <i>PeerJ Computer Science, 7</i>, e623. https://doi.org/10.7717/peerj-cs.623</p>
+<p>Chirico, N., &amp; Gramatica, P. (2012). Real external predictivity of QSAR models. Part 2. New intercomparable thresholds for different validation criteria and the need for scatter plot inspection. <i>Journal of Chemical Information and Modeling, 52</i>(8), 2044–2058. https://doi.org/10.1021/ci300084j</p>
+<p>Golbraikh, A., &amp; Tropsha, A. (2002). Beware of q2! <i>Journal of Molecular Graphics and Modelling, 20</i>(4), 269–276. https://doi.org/10.1016/S1093-3263(01)00123-1</p>
+<p>Tropsha, A., Gramatica, P., &amp; Gombar, V. K. (2003). The importance of being earnest: Validation is the absolute essential for successful application and interpretation of QSPR models. <i>QSAR &amp; Combinatorial Science, 22</i>(1), 69–77. https://doi.org/10.1002/qsar.200390007</p>
+<p>Wadoux, A. M. J.-C., &amp; Minasny, B. (2024). Some limitations of the concordance correlation coefficient to characterise model accuracy. <i>Ecological Informatics, 83</i>, 102820. https://doi.org/10.1016/j.ecoinf.2024.102820</p>
+</section>
+</body>
+</html>

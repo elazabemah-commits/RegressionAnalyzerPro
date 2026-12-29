@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "speed_mode": "Full",
+  "models": 14,
+  "all_q2_finite": true,
+  "all_external_predictions_finite": true,
+  "all_closed_pipelines": true,
+  "max_pipeline_error": 3.019806626980426e-14,
+  "max_raw_equation_error": 2.6645352591003757e-15,
+  "standardized_importance_checked": true,
+  "warning_models": [
+    "Gaussian Process (GPR)"
+  ],
+  "application": "RegressionAnalyzerPro.py",
+  "application_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+  "application_version": "2026.12.24-all-audit-recommendations",
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+  "python": "3.12.12",
+  "tree_tuning": "two-repeat fully preprocessed inner CV for Full mode; Fast mode retains labelled holdouts"
+}

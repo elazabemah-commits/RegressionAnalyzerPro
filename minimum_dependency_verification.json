@@ -1,0 +1,226 @@
+{
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+  "python": "3.12.12 (main, Oct  9 2025, 22:40:06) [GCC 12.2.0]",
+  "app": "/mnt/agents/output/.rap_all_priorities_work/RegressionAnalyzerPro.py",
+  "app_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+  "all_pass": true,
+  "elapsed_seconds": 139.17400341699977,
+  "tests": {
+    "test_added_features.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 8.58450000699986,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_all10_final_audit_priorities.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.4169844460002423,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_all10_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.3335468820000642,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_all12_prioritized_recommendations.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.9359987510001702,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_all_audit_priorities.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.4944905849997667,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_comprehensive_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.4750688859999173,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_eight_priority_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.7566668849999587,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_excel_schema.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 2.2596074859998225,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_expert_audit_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.6243052280001393,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_external_tool.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 2.2096522530000584,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_extra_priorities.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 2.729350609999983,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_final_audit_priorities.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.1904479270001502,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_final_semantic_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.7036135779999313,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_final_ten_recommendations.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.3548611810001603,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_full_mode_all_models.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 80.43592660700006,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_grouped_workflow_e2e.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.7878926719999981,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_narrow_exceptions.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.0717945020001025,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_pairwise_failure_logging.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.9215461690000666,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_publication_quality_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.0702579710000464,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_r2adj_final.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.1995687250000628,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_raise_score_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.096226074000242,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_rec_targets.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 2.2772297229998912,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_release.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 8.175953668000147,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_remaining_recs.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.4238000620002822,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_residual_helpers.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.5166157730000123,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_scientific_remediation.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.3701333639996847,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_selfcontained_verification.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 2.4343907299999046,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_statistical_diagnostic_display.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.2536591620000763,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "test_trace_logging.py": {
+      "exit_code": 0,
+      "pass": true,
+      "seconds": 1.0570350090001739,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    }
+  },
+  "dependency_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scikit-learn": "1.6.0",
+    "scipy": "1.11.4",
+    "matplotlib": "3.9.0",
+    "openpyxl": "3.1.0",
+    "Pillow": "10.0.0",
+    "joblib": "1.3.0",
+    "threadpoolctl": "3.2.0"
+  },
+  "suites_total": 29,
+  "suites_passed": 29
+}

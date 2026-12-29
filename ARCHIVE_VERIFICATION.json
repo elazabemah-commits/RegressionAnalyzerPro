@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "release": "2026.12.24-all-audit-recommendations",
+  "application_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+  "python": "3.12.12",
+  "manifest_payload_hashes_verified": 64,
+  "payload_files_registered": 64,
+  "static_analysis_pyflakes": "PASS",
+  "radon_d_grade_functions": 0,
+  "radon_e_grade_functions": 0,
+  "radon_f_grade_functions": 0,
+  "non_shap_suites_passed": 29,
+  "non_shap_suites_total": 29,
+  "non_shap_all_pass": true,
+  "expert_audit_remediation_suite": "PASS: 12/12 executable groups",
+  "minimum_dependency_fresh_extraction": {
+    "status": "PASS",
+    "suites_passed": 29,
+    "suites_total": 29,
+    "versions": {
+      "numpy": "1.26.4",
+      "pandas": "2.1.4",
+      "scikit-learn": "1.6.0",
+      "scipy": "1.11.4",
+      "matplotlib": "3.9.0",
+      "openpyxl": "3.1.0",
+      "Pillow": "10.0.0",
+      "joblib": "1.3.0",
+      "threadpoolctl": "3.2.0"
+    },
+    "all_pass": true,
+    "application_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+    "elapsed_seconds": 143.52065487900018
+  },
+  "full_mode": {
+    "status": "PASS",
+    "speed_mode": "Full",
+    "models": 14,
+    "all_q2_finite": true,
+    "all_external_predictions_finite": true,
+    "all_closed_pipelines": true,
+    "max_pipeline_error": 3.019806626980426e-14,
+    "max_raw_equation_error": 2.6645352591003757e-15,
+    "standardized_importance_checked": true,
+    "warning_models": [
+      "Gaussian Process (GPR)"
+    ],
+    "application": "RegressionAnalyzerPro.py",
+    "application_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+    "application_version": "2026.12.24-all-audit-recommendations",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+    "python": "3.12.12",
+    "tree_tuning": "two-repeat fully preprocessed inner CV for Full mode; Fast mode retains labelled holdouts"
+  },
+  "real_shap": {
+    "status": "PASS",
+    "models": [
+      "Ridge",
+      "Random Forest",
+      "SVR (RBF)"
+    ],
+    "shap_version": "0.54.1",
+    "application": "RegressionAnalyzerPro.py",
+    "application_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+    "application_version": "2026.12.24-all-audit-recommendations",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.36",
+    "python": "3.12.12"
+  },
+  "manual_pdf": {
+    "pages": 21,
+    "visual_qa": "PASS: all 21 pages rendered and reviewed on the contact sheet; contents, dense deployment/reporting pages and intentional low-content reference page inspected at full resolution; no clipping, overlap, broken glyphs or unexplained blank pages"
+  },
+  "attached_data_workflow": {
+    "models": 14,
+    "prediction_rows": 294,
+    "selected_model": "Gaussian Process (GPR)",
+    "selection_basis": "calibration-only pooled nested out-of-fold Q2",
+    "heldout_R2": 0.9997265492634669,
+    "heldout_RMSEP": 0.08298505054268658,
+    "changed_models_relative_to_prior_release": [
+      "Gradient Boosting"
+    ],
+    "maximum_absolute_prediction_difference": 1.5495511677285112,
+    "workbook_sheets": 19,
+    "stability_and_optimized_fit_exports": true
+  },
+  "treatment_sensitivity_workflow": {
+    "formulas": 80,
+    "formula_errors": 0,
+    "missing_cached_results": 0,
+    "cached_metric_checks": 32,
+    "maximum_cached_metric_difference": 6.252776074688882e-13,
+    "cached_metrics_independently_matched": true
+  },
+  "native_windows_macos_executed": false,
+  "three_os_ci_configuration_supplied": true,
+  "independent_biological_or_field_validation_performed": false,
+  "fixed_prediction_external_validation_tool_supplied": true,
+  "scientific_boundaries": {
+    "native_windows_macos_executed_here": false,
+    "three_os_ci_configuration_supplied": true,
+    "ci_configuration_is_not_native_execution_claim": true,
+    "minimum_dependency_suite_executed_locally": true,
+    "independent_biological_or_field_validation_performed": false,
+    "fixed_prediction_external_validation_tool_supplied": true,
+    "attached_data_is_same_file_genotype_disjoint_holdout": true,
+    "heldout_genotypes": [
+      4,
+      5
+    ],
+    "DATA1_is_metadata_enrichment_not_independent_confirmation": true,
+    "fixed_prediction_intervals_exclude_fitting_and_model_selection_uncertainty": true,
+    "calibration_range_flags_do_not_prove_or_disprove_validity": true,
+    "joblib_pickle_trusted_sources_only": true
+  },
+  "verification_scope": "Fresh extraction of the complete registered release payload: all 64 manifest hashes, complete 29-suite current and minimum-dependency runs, real SHAP, pyflakes and radon. The exact final ZIP adds only this unregistered archive-verification report and is independently revalidated after packaging.",
+  "fresh_current_run": {
+    "application_sha256": "88fc23e930289e70476ebf15710d95dd459399d70651689e660985ea42bb0ab4",
+    "elapsed_seconds": 153.74736842000038,
+    "all_pass": true
+  },
+  "fresh_real_shap": {
+    "status": "PASS",
+    "models": [
+      "Ridge",
+      "Random Forest",
+      "SVR (RBF)"
+    ],
+    "shap_version": "0.54.1"
+  }
+}
