@@ -1,6 +1,6 @@
 # Regression Analyzer Pro
 
-**Citation:** Elazab A (2026). *Regression Analyzer Pro*. GitHub repository. https://github.com/elazabemah-commits/RegressionAnalyzerPro
+
 
 Standalone scientific desktop application for general-purpose regression analysis. Correlates any tabular predictor matrix **X** with a response **y**. Built with Tkinter and a robust modeling / validation pipeline (adapted from Spectral Analyzer Pro logic).
 
@@ -40,9 +40,7 @@ pip install "shap>=0.45,<0.55"
 
 Please cite as:
 
-> Elazab A (2026). Regression Analyzer Pro. https://github.com/elazabemah-commits/RegressionAnalyzerPro
-
-Release tag / version corresponding to the verified package: `2026.12.24-all-audit-recommendations`.
+> Elazab, A. (2026). Regression Analyzer Pro (Version 2026.12.24-all-audit-recommendations) [Computer software]. GitHub. https://github.com/elazabemah-commits/RegressionAnalyzerPro
 
 ## Verification
 
